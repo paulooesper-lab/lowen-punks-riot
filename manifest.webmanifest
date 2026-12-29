@@ -1,0 +1,11 @@
+{
+  "name": "Lowen Punks: Rusthook Riot",
+  "short_name": "Lowen Punks",
+  "start_url": "celular.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#07040f",
+  "theme_color": "#07040f",
+  "icons": [{ "src": "img/icone.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}
