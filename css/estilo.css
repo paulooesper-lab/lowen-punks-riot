@@ -1,0 +1,56 @@
+html, body { margin: 0; height: 100%; background: #07040f; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+body { display: grid; place-items: center; }
+#tela { image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; display: block; background: #07040f; }
+
+/* ---------- botões do celular: cada tela mostra só os que servem (body[data-tela], ver js/toque.js) */
+#toque { display: none; font: 700 13px/1 "Trebuchet MS", "Segoe UI", sans-serif; }
+body.dedo #toque { display: block; }
+#pad, .bt, .balao { display: none; }
+#pad { position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: 18px; width: 144px; height: 144px; border-radius: 50%; background: rgba(255,255,255,.07); border: 2px solid rgba(255,79,168,.5); }
+#pad.corre { border-color: #ffe07a; background: rgba(255,224,122,.12); }
+#bola { position: absolute; left: 44px; top: 44px; width: 56px; height: 56px; border-radius: 50%; background: rgba(255,79,168,.5); pointer-events: none; }
+#pad.corre #bola { background: rgba(255,224,122,.65); }
+.bt { position: fixed; box-sizing: border-box; border-radius: 50%; border: 2px solid; place-items: center; color: #fff; background: rgba(10,6,24,.5); text-align: center; }
+.bt.on { background: rgba(255,255,255,.35); }
+.a { right: 92px; bottom: 20px; width: 74px; height: 74px; border-color: #ff5a3c; }
+.b { right: 14px; bottom: 58px; width: 68px; height: 68px; border-color: #3cc8f0; }
+.c { right: 104px; bottom: 104px; width: 62px; height: 62px; border-color: #ffc83c; font-size: 12px; }
+.d { right: 32px; bottom: 136px; width: 54px; height: 54px; border-color: #b8f030; font-size: 11px; }
+.st, .vt, .cheia { top: 10px; height: 34px; min-width: 66px; padding: 0 10px; border-radius: 17px; border-color: #8a7fa8; font-size: 11px; }
+.st, .vt { right: max(8px, env(safe-area-inset-right)); }
+.vt { border-color: #ff4fa8; }
+.cheia { left: max(8px, env(safe-area-inset-left)); color: #cfc6e6; }
+
+/* o botão de trocar a roupa */
+.tj { right: max(12px, env(safe-area-inset-right)); bottom: 62px; width: 84px; height: 84px; border-color: #ffe07a; border-width: 3px; background: #d8207c; font-size: 14px; align-content: center; gap: 3px; animation: pulsa 1.1s infinite alternate; }
+.tj svg { width: 30px; height: 26px; display: block; }
+.tj small { font-size: 10px; color: #ffe9a8; }
+.balao { position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: 156px; padding: 8px 10px; border-radius: 9px; background: #ffe07a; color: #1a0a24; font-size: 12px; line-height: 1.2; text-align: center; max-width: 118px; pointer-events: none; }
+.balao::after { content: ""; position: absolute; right: 34px; bottom: -8px; border: 8px solid transparent; border-top-color: #ffe07a; border-bottom: 0; }
+@keyframes pulsa { from { box-shadow: 0 0 0 0 rgba(255,224,122,.75); } to { box-shadow: 0 0 0 9px rgba(255,224,122,0); } }
+
+body[data-tela="luta"] #pad { display: block; }
+body[data-tela="luta"] .a, body[data-tela="luta"] .b, body[data-tela="luta"] .c, body[data-tela="luta"] .d, body[data-tela="luta"] .st,
+body[data-tela="escolha"] .a, body[data-tela="escolha"] .tj, body[data-tela="escolha"] .vt,
+body[data-tela="segue"] .a, body[data-tela="cena"] .a, body[data-tela="cena"] .st, body[data-tela="menu"] .vt { display: grid; }
+body[data-tela="escolha"] .a { right: 108px; }
+body[data-tela="escolha"]:not(.jatrocou) .balao { display: block; }
+body.celular .cheia:not([hidden]) { display: grid; }
+body.celular[data-tela="luta"] .cheia:not([hidden]) { display: none; }
+
+#recado { position: fixed; left: 50%; top: 22%; transform: translateX(-50%); padding: 10px 16px; border-radius: 10px; border: 2px solid #ff4fa8; background: rgba(8,5,20,.94); color: #fff; font: 700 14px/1.3 "Trebuchet MS", "Segoe UI", sans-serif; text-align: center; z-index: 9; }
+#recado[hidden] { display: none; }
+#vire { display: none; }
+
+@media (orientation: portrait) {
+  body.dedo { place-items: start center; }
+  body.dedo #tela { margin-top: max(54px, env(safe-area-inset-top)); }
+  body.celular #vire { display: block; position: fixed; left: 0; right: 0; top: calc(66px + 56.25vw); text-align: center; color: #cfc6e6; font: 700 13px/1.3 "Trebuchet MS", "Segoe UI", sans-serif; }
+  body.celular[data-tela="luta"] .cheia:not([hidden]) { display: grid; }
+}
+/* celular baixinho deitado: botões um pouco menores para sobrar tela */
+@media (orientation: landscape) and (max-height: 350px) {
+  #pad { width: 124px; height: 124px; bottom: 10px; } #bola { left: 36px; top: 36px; width: 48px; height: 48px; }
+  .a { bottom: 10px; right: 82px; width: 66px; height: 66px; } .b { bottom: 42px; width: 60px; height: 60px; } .c { bottom: 84px; right: 92px; width: 54px; height: 54px; } .d { bottom: 112px; width: 48px; height: 48px; }
+  .tj { bottom: 40px; width: 76px; height: 76px; } .balao { bottom: 126px; } body[data-tela="escolha"] .a { right: 98px; }
+}
