@@ -16,6 +16,9 @@ body.dedo #toque { display: block; }
 .b { right: 14px; bottom: 58px; width: 68px; height: 68px; border-color: #3cc8f0; }
 .c { right: 104px; bottom: 104px; width: 62px; height: 62px; border-color: #ffc83c; font-size: 12px; }
 .d { right: 32px; bottom: 136px; width: 54px; height: 54px; border-color: #b8f030; font-size: 11px; }
+.w { right: 176px; bottom: 14px; width: 62px; height: 62px; border-color: #ff6ab8; font-size: 11px; }
+.m { right: 178px; bottom: 84px; width: 58px; height: 58px; border-color: #ffffff; font-size: 11px; }
+.w.pode { background: #d8207c; border-color: #ffe07a; animation: pulsa .7s infinite alternate; }
 .st, .vt, .cheia { top: 10px; height: 34px; min-width: 66px; padding: 0 10px; border-radius: 17px; border-color: #8a7fa8; font-size: 11px; }
 .st, .vt { right: max(8px, env(safe-area-inset-right)); }
 .vt { border-color: #ff4fa8; }
@@ -30,7 +33,7 @@ body.dedo #toque { display: block; }
 @keyframes pulsa { from { box-shadow: 0 0 0 0 rgba(255,224,122,.75); } to { box-shadow: 0 0 0 9px rgba(255,224,122,0); } }
 
 body[data-tela="luta"] #pad { display: block; }
-body[data-tela="luta"] .a, body[data-tela="luta"] .b, body[data-tela="luta"] .c, body[data-tela="luta"] .d, body[data-tela="luta"] .st,
+body[data-tela="luta"] .a, body[data-tela="luta"] .b, body[data-tela="luta"] .c, body[data-tela="luta"] .d, body[data-tela="luta"] .w, body[data-tela="luta"] .m, body[data-tela="luta"] .st,
 body[data-tela="escolha"] .a, body[data-tela="escolha"] .tj, body[data-tela="escolha"] .vt,
 body[data-tela="segue"] .a, body[data-tela="cena"] .a, body[data-tela="cena"] .st, body[data-tela="menu"] .vt { display: grid; }
 body[data-tela="escolha"] .a { right: 108px; }
@@ -44,6 +47,7 @@ body.celular[data-tela="luta"] .cheia:not([hidden]) { display: none; }
 
 @media (orientation: portrait) {
   body.dedo { place-items: start center; }
+  .w { right: 106px; bottom: 178px; } .m { right: 28px; bottom: 202px; }
   body.dedo #tela { margin-top: max(54px, env(safe-area-inset-top)); }
   body.celular #vire { display: block; position: fixed; left: 0; right: 0; top: calc(66px + 56.25vw); text-align: center; color: #cfc6e6; font: 700 13px/1.3 "Trebuchet MS", "Segoe UI", sans-serif; }
   body.celular[data-tela="luta"] .cheia:not([hidden]) { display: grid; }
@@ -51,6 +55,6 @@ body.celular[data-tela="luta"] .cheia:not([hidden]) { display: none; }
 /* celular baixinho deitado: botões um pouco menores para sobrar tela */
 @media (orientation: landscape) and (max-height: 350px) {
   #pad { width: 124px; height: 124px; bottom: 10px; } #bola { left: 36px; top: 36px; width: 48px; height: 48px; }
-  .a { bottom: 10px; right: 82px; width: 66px; height: 66px; } .b { bottom: 42px; width: 60px; height: 60px; } .c { bottom: 84px; right: 92px; width: 54px; height: 54px; } .d { bottom: 112px; width: 48px; height: 48px; }
+  .a { bottom: 10px; right: 82px; width: 66px; height: 66px; } .b { bottom: 42px; width: 60px; height: 60px; } .c { bottom: 84px; right: 92px; width: 54px; height: 54px; } .d { bottom: 112px; width: 48px; height: 48px; } .w { right: 156px; bottom: 8px; width: 54px; height: 54px; font-size: 10px; } .m { right: 158px; bottom: 70px; width: 50px; height: 50px; font-size: 10px; }
   .tj { bottom: 40px; width: 76px; height: 76px; } .balao { bottom: 126px; } body[data-tela="escolha"] .a { right: 98px; }
 }
