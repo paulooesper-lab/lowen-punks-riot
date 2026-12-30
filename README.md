@@ -1,6 +1,6 @@
 # Lowen Punks: Rusthook Riot
 
-Briga de rua em 16 bits, no espírito dos fliperamas dos anos 90. Roda no navegador, sem instalar nada. Versão 13.
+Briga de rua em 16 bits, no espírito dos fliperamas dos anos 90. Roda no navegador, sem instalar nada. Versão 14.
 
 - **Jogar no PC:** https://paulooesper-lab.github.io/lowen-punks-riot/
 - **Jogar no celular:** https://paulooesper-lab.github.io/lowen-punks-riot/celular.html
@@ -21,9 +21,13 @@ Todos os alto-falantes de Lowen Lake tocaram a mesma nota, e a cidade inteira pa
 | Rolar | Q ou O | |
 | Arremessar e golpe para trás | E ou U | |
 | Van dos fogos | R, V ou I | clique da rodinha |
+| Wedgie atômico (perto de uma garota punk) | F | |
+| Socksuit (nas garotas punk, usa a barra azul) | G | |
 | Pausar | Esc, Enter ou P | |
 
 Também funciona com controle de videogame. No celular, os botões aparecem na tela.
+
+As punks também dão wedgie atômico: quando aparecer o "!", role ou pule. Se ela pegar, aperte tudo para se soltar.
 
 ## Como trocar o traje
 
