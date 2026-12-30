@@ -1,6 +1,6 @@
 # Lowen Punks: Rusthook Riot
 
-Briga de rua em 16 bits, no espírito dos fliperamas dos anos 90. Roda no navegador, sem instalar nada. Versão 14.
+Briga de rua em 16 bits, no espírito dos fliperamas dos anos 90. Roda no navegador, sem instalar nada. Versão 15.
 
 - **Jogar no PC:** https://paulooesper-lab.github.io/lowen-punks-riot/
 - **Jogar no celular:** https://paulooesper-lab.github.io/lowen-punks-riot/celular.html
